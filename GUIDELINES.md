@@ -169,6 +169,11 @@ File: `results/predictions/<track>_<model>_<protocol>_seed<n>.csv`, for example 
 
 One row for every test crop of that protocol. No rows skipped.
 
+- For P1 that is every row of `crops.csv` with `split == test`, the `UNKNOWN` rows included (the scoring ignores them). For P3 it is every row with `split_p3 == test`.
+- `<track>` is the letter of the track: `b`, `c` or `d`. `<model>` uses lower-case letters, digits, dots and hyphens, and no underscore. `<protocol>` is `p1` or `p3`. P2 has no files of its own: its numbers are read from the P1 files.
+- `pred_label` and every code in `top5` must be in `labels.json`. `top5` starts with `pred_label`.
+- A file that breaks one of these rules is not scored at all. The scoring script stops and names the file and the problem.
+
 ### Classifier interface
 
 So that other code can use any track's model in the same way, each classifier provides one class with:
@@ -179,6 +184,23 @@ So that other code can use any track's model in the same way, each classifier pr
 ### Metrics
 
 - Classification: top-1 accuracy, macro-F1, balanced accuracy.
+
+### How classifier scores are computed
+
+Run `python scripts/score_predictions.py`. It reads every file in `results/predictions/` and writes two tables to `results/metrics/`: `classification_runs.csv` (one row per run and group of test signs) and `classification_summary.csv` (mean and standard deviation over the seeds of a model). The code is in `src/hieroglyph/evaluation/`.
+
+| Group (`subset`) | Protocol | Test signs in it |
+|---|---|---|
+| `main` | P1, P3 | Every test sign whose class has at least one training example. This is the headline row. |
+| `source_unas`, `source_mmm`, `source_meh` | P1 | The `main` signs of one source |
+| `train_0` | P1 (this is P2) | Signs of a class with no training example |
+| `train_1`, `train_2-5`, `train_6-20`, `train_>20` | P1 (this is P2) | The `main` signs, grouped by training examples of their class |
+| `style_BAH`, `style_STN` | P3 | The `main` signs of one test style |
+
+- `UNKNOWN` signs are never scored.
+- Macro-F1 and balanced accuracy average over the classes that have test signs in the group. A class that is only ever predicted has no term of its own, so every model is averaged over the same classes.
+- In the four P2 groups with training examples, each class keeps the recall and F1 it has in `main`. A wrong prediction on a common sign still lowers the F1 of the rare class it was mistaken for.
+- The standard deviation is the sample standard deviation over seeds. A model with one run has none.
 
 ### Runs
 
