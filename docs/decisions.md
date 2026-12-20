@@ -141,3 +141,11 @@ Written by the Track D member. Nothing is trained in this step.
 - **Speed** on the laptop: about 300 crops per second on the GPU in batches, 7.5 ms for a single crop, 23 ms per crop on the CPU.
 - **k-NN is not offered through the interface.** It has no checkpoint; it needs the features of every training sign.
 - **Checkpoints are not in Git.** They are written by the run scripts, or shared through the team's drive.
+
+### 2026-12-21: Results table and example figure
+
+Written by the Track D member, to get `main` ready for the report.
+
+- **Results table.** `src/hieroglyph/evaluation/results_table.py` formats `results/metrics/classification_summary.csv` into one table of every model of every track (group `main`, P1 and P3, mean and spread over seeds). It computes no score. `scripts/make_results_assets.py` writes it as Markdown and LaTeX to `results/figures/`, together with a figure of right and wrong answers of the DINOv2 linear layer (seed 0, examples drawn at random with a fixed seed). Run the script again whenever new prediction files are scored.
+- **README.** New sections: how to make the table and figures, and the list of existing code and pretrained models.
+- **Checks.** A fresh clone without data or weights: every test passes or is skipped, and the scoring script rebuilds the committed score tables unchanged.

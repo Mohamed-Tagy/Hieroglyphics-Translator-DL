@@ -57,6 +57,27 @@ Track D: the nearest-neighbour classifier is `python scripts/run_knn.py --config
 
 Track D from your own code: `DinoClassifier().load("models/transformer/d_dinov2-small-linear_p1_seed0.pt").predict(images)` takes a list of PIL images and returns `(label, score)` pairs. The class is in `src/hieroglyph/classification/transformer/classifier.py`. The checkpoint is written by `scripts/run_linear.py` (it is not in Git); a prototype checkpoint (`.npz`, from `scripts/run_prototypes.py`) works the same way. The first `load` downloads DINOv2 (about 88 MB).
 
+## Results table and figures
+
+`python scripts/make_results_assets.py` writes to `results/figures/`:
+
+- `all_tracks_table.md` and `all_tracks_table.tex`: every model of every track on P1 and P3, read from `results/metrics/classification_summary.csv`. Run it again after new prediction files are scored.
+- `d_examples_linear.png`: test signs that the DINOv2 linear layer labels right and wrong. This figure needs the built dataset.
+
+## Existing code and pretrained models
+
+What we did not write ourselves, as used by the code on `main`:
+
+| What | Used by | For |
+|---|---|---|
+| DINOv2 ViT-S/14, weights `facebook/dinov2-small` from Hugging Face at a fixed revision (Apache 2.0) | Track D | Frozen network that turns a crop into 384 numbers. No weight is changed. |
+| MobileNetV2 with ImageNet weights from torchvision (`IMAGENET1K_V1`) | Track C | Starting point of the Siamese network, which is then trained on our signs. |
+| PyTorch and torchvision | Tracks B, C, D | Running and training the networks. |
+| Hugging Face `transformers` | Track D | Loading DINOv2. |
+| NumPy, pandas, Pillow, matplotlib, PyYAML, tqdm | All | Arrays, tables, pictures, plots, config files, progress bars. |
+
+Written by us: the unified dataset and its splits, the scoring code, the prototype, nearest-neighbour and linear classifiers on DINOv2 features, the CNN training and prediction scripts, and the Siamese training.
+
 ## Repository layout
 
 ```
