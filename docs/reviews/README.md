@@ -14,4 +14,3 @@ Each member writes one scholarly review, **independently**. One file per member 
 - Every claim about the paper must be something you found in the paper. Give the section, table or figure.
 - Quote numbers from the results tables, not from the abstract, and say which test set they come from.
 - Start from [TEMPLATE.md](TEMPLATE.md). Aim for two to three pages.
-- Due before the report is assembled: Sunday 20 December 2026.
