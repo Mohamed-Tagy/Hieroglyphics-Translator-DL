@@ -6,9 +6,9 @@ Newest entries at the bottom. One entry per decision: date, what was decided, wh
 
 | Track | Member | GitHub username | Compute |
 |---|---|---|---|
-| B, CNN + report | to fill in | | Local GPU |
-| C, metric learning | Khairy | khairyKY | Local GPU (RTX 3050, 4 GB) |
-| D, transformer + unified dataset and scoring code | to fill in | | Colab or Kaggle |
+| B, CNN + report | Haitham Mohamed | haithammoh22 (name in his commits) | Local GPU |
+| C, metric learning | Khairy Islam Shaheen | khairyKY | Local GPU (RTX 3050, 4 GB) |
+| D, transformer + unified dataset and scoring code | Mohamed Tagy | Mohamed-Tagy | Local GPU (12 GB laptop) |
 
 ## Dates
 

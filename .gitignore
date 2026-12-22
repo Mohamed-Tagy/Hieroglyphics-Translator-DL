@@ -2,7 +2,9 @@
 data/raw/*
 data/interim/*
 data/processed/*
+# models/: ignored, except one committed model file (docs/decisions.md, 22 December 2026)
 models/*
+!models/track-d-demo-model.zip
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 !data/processed/.gitkeep

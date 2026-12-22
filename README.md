@@ -6,7 +6,7 @@ Egyptian hieroglyph sign classification. Project for CSE 433, Emerging Topics in
 
 **What it does not do:** it does not find the signs on a picture of a whole inscription, and it does not translate the text into a modern language. Despite the repository name, translation is out of scope.
 
-**Status:** planning finished, implementation in progress. No results yet.
+**Status (22 December 2026):** the models of the three tracks are trained and scored. Every score is in `results/metrics/`.
 
 ## The question
 
@@ -16,9 +16,22 @@ Three model families are trained and tested on one unified dataset with the same
 
 | Track | Model family | Models |
 |---|---|---|
-| B | CNN | Fine-tuned ResNet-50, Glyphnet |
+| B | CNN | Fine-tuned ResNet-50 (Glyphnet was planned and not built) |
 | C | Metric learning | Siamese MobileNetV2 with nearest prototype |
-| D | Transformer | Frozen DINOv2 with prototypes, k-NN, linear layer |
+| D | Transformer | DINOv2, frozen (prototypes, k-NN, linear layer) and fine-tuned |
+
+## Results in short
+
+Share of test signs named correctly (top-1), mean over three seeds where a model is trained. P1 is the standard split; P3 trains on drawn and printed signs and tests on photographs of carved stone.
+
+| Model | P1 top-1 | P1 macro-F1 | P3 top-1 |
+|---|---:|---:|---:|
+| ResNet-50, fine-tuned (B) | 0.815 | 0.669 | 0.368 |
+| Siamese MobileNetV2, per class and style (C) | 0.686 | 0.415 | 0.220 |
+| DINOv2, frozen, trained linear layer (D) | 0.743 | 0.572 | 0.303 |
+| DINOv2, fine-tuned (D) | 0.863 | 0.738 | 0.588 |
+
+The full table with every model and the spread over seeds is [results/figures/all_tracks_table.md](results/figures/all_tracks_table.md). It also lists the other Siamese and DINOv2 models.
 
 ## Where to start
 
@@ -29,6 +42,7 @@ Three model families are trained and tested on one unified dataset with the same
 | Get the data | [data/README.md](data/README.md) |
 | See who owns what and what was decided | [docs/decisions.md](docs/decisions.md) |
 | Write your paper review | [docs/reviews/README.md](docs/reviews/README.md) |
+| Read a paper review | [docs/reviews/](docs/reviews/) |
 
 ## Setup
 
@@ -95,16 +109,18 @@ src/hieroglyph/   reusable code: data, evaluation, classification
 scripts/      command-line entry points
 notebooks/    exploration and Colab runners
 tests/        tests for shared code
-models/       trained weights (not in Git)
+models/       trained models; one file is in Git (see below)
 results/      prediction files, metrics, figures, example pictures
 docs/         plan, decisions, reviews, report
 ```
 
 The full tree with owners is in [GUIDELINES.md](GUIDELINES.md), section 4.
 
+One model file is in Git: the fine-tuned DINOv2 of seed 0 (`models/track-d-demo-model.zip`, 79 MB). All other weights (ResNet-50, Siamese, the other DINOv2 models) are built by the commands above or shared outside Git.
+
 ## Data and licences
 
 - Pyramid of Unas dataset: Franken and van Gemert, 2013. Research use.
 - MMM and MEH datasets: Golyadkin et al., 2025. CC BY-SA 4.0.
 
-Datasets and model weights are not stored in this repository. Full references are in [docs/PROJECT_IDEA.md](docs/PROJECT_IDEA.md).
+The datasets are not stored in this repository. Full references are in [docs/PROJECT_IDEA.md](docs/PROJECT_IDEA.md).
