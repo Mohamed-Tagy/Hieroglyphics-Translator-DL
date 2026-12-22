@@ -216,3 +216,12 @@ Decided by the Track D member, who owns the repository. **This is an exception t
 - **What.** `models/track-d-demo-model.zip` (79 MB), force-added past `.gitignore`. It holds the fine-tuned DINOv2 checkpoint of P1, seed 0 (`d_dinov2-small-ft_p1_seed0.pt`, the file written by `scripts/finetune_dinov2.py`), `class_mapping.json` (output number to Gardiner code, 751 classes), `preprocessing.json`, the project's `labels.json`, a README and `check.json` with the size and SHA-256 of the checkpoint.
 - **Checked.** Loaded with `FineTunedDinoClassifier`, the packaged checkpoint gives the label of `results/predictions/d_dinov2-small-ft_p1_seed0.csv` on 199 of 200 test crops drawn at random.
 - **Cost.** The repository grows by about 79 MB, and the file stays in the history even if it is deleted later. No other weights are added, and the rule stands for everything else.
+
+### 2026-12-22: Team report in docs/report
+
+Assembled by the Track D member, because the Track B member, who owns the report, is ill.
+
+- **What is there.** `docs/report/report.pdf` (11 pages, IEEE conference layout), its source `report.tex`, the figures that are not already in `results/`, a script that draws them (`make_figures.py`) and a script that checks every decimal number of the text against the committed result files (`check_numbers.py`; it reports none untraced). `docs/report/README.md` says where each figure comes from and how to build the PDF.
+- **Written for the other tracks.** The paragraphs about the models of Tracks B and C were written from the code, the configs and this log, not by the members. Each member has to read and correct their part.
+- **Unverified.** The affiliation line and the spelling of the names (taken from Git) are not confirmed.
+- **What it says that is not done.** Glyphnet is not implemented. The models name single signs that are already cut out; nothing in this repository finds the signs on a page.

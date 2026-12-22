@@ -6,7 +6,7 @@ Egyptian hieroglyph sign classification. Project for CSE 433, Emerging Topics in
 
 **What it does not do:** it does not find the signs on a picture of a whole inscription, and it does not translate the text into a modern language. Despite the repository name, translation is out of scope.
 
-**Status (22 December 2026):** the models of the three tracks are trained and scored. Every score is in `results/metrics/`.
+**Status (22 December 2026):** the models of the three tracks are trained and scored, and the team report is in [docs/report/report.pdf](docs/report/report.pdf). Every score is in `results/metrics/`.
 
 ## The question
 
@@ -42,6 +42,7 @@ The full table with every model and the spread over seeds is [results/figures/al
 | Get the data | [data/README.md](data/README.md) |
 | See who owns what and what was decided | [docs/decisions.md](docs/decisions.md) |
 | Write your paper review | [docs/reviews/README.md](docs/reviews/README.md) |
+| Read the team report | [docs/report/report.pdf](docs/report/report.pdf), notes in [docs/report/README.md](docs/report/README.md) |
 | Read a paper review | [docs/reviews/](docs/reviews/) |
 
 ## Setup
