@@ -208,3 +208,11 @@ Written by the Track D member on the day of the code freeze. **This widens Track
 - **New pieces.** `FineTunedDinoClassifier` with `load` and `predict` (section 6 interface). `scripts/finetune_dinov2.py` with `--seed` and `--validation-only`. 18 tests for the fine-tuning code and 9 for the confusion tables; a small stand-in network replaces DINOv2 in the tests.
 - **Checks.** All 13 prediction files of the new model (test and validation) hold exactly the expected crops. The `load` / `predict` class gives the label of the prediction file on 600 of 600 test crops for P1 and 599 of 600 for P3; the one difference is a near-tie between two classes (likely cause, not tested: the batch size differs, and with 16-bit numbers that changes the last digits). The score tables only gained rows: no existing row changed. With 16-bit numbers the model before training scores top-1 0.7948 on validation instead of 0.7956, so half precision moves scores in the third decimal.
 - **Not done.** A byte-identical repeat of a run was not tested; with 16-bit numbers on a GPU it is not expected. The larger ViT-B network was tried privately and is not added, because the guidelines ask for small models.
+
+### 2026-12-22: One model file in Git, as an exception
+
+Decided by the Track D member, who owns the repository. **This is an exception to rule 6 of GUIDELINES.md (no model weights in Git)**, made so that the best classifier can be loaded without training it. This log has no link to a shared drive for weights.
+
+- **What.** `models/track-d-demo-model.zip` (79 MB), force-added past `.gitignore`. It holds the fine-tuned DINOv2 checkpoint of P1, seed 0 (`d_dinov2-small-ft_p1_seed0.pt`, the file written by `scripts/finetune_dinov2.py`), `class_mapping.json` (output number to Gardiner code, 751 classes), `preprocessing.json`, the project's `labels.json`, a README and `check.json` with the size and SHA-256 of the checkpoint.
+- **Checked.** Loaded with `FineTunedDinoClassifier`, the packaged checkpoint gives the label of `results/predictions/d_dinov2-small-ft_p1_seed0.csv` on 199 of 200 test crops drawn at random.
+- **Cost.** The repository grows by about 79 MB, and the file stays in the history even if it is deleted later. No other weights are added, and the rule stands for everything else.
